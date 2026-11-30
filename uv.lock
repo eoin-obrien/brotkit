@@ -1,6 +1,10 @@
 version = 1
 revision = 5
 requires-python = ">=3.14"
+resolution-markers = [
+    "sys_platform == 'linux'",
+    "sys_platform != 'linux'",
+]
 
 [[package]]
 name = "accessible-pygments"
@@ -150,7 +154,7 @@ docs = [
 requires-dist = [
     { name = "av", marker = "extra == 'video'" },
     { name = "filelock", specifier = ">=3.20" },
-    { name = "numba-cuda-mlir", extras = ["cu13"], marker = "extra == 'cuda'", specifier = "==0.6.0" },
+    { name = "numba-cuda-mlir", extras = ["cu13"], marker = "extra == 'cuda'", specifier = "==0.6.1" },
     { name = "platformdirs", specifier = ">=4.5" },
 ]
 provides-extras = ["cuda", "video"]
@@ -424,6 +428,13 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/cc/a2/f18668668638df79ffc46e663df9a135f4fa69f44c8309d711ea6134c3dc/cuda_bindings-13.5.0-cp315-cp315t-win_arm64.whl", hash = "sha256:f812952466b140cb13a756d2e38709b6f6cc32afcf9ec6d16708afd8b165ff98", size = 7300074, upload-time = "2026-11-05T12:06:49.872Z" },
 ]
 
+[package.optional-dependencies]
+all = [
+    { name = "cuda-toolkit", extra = ["cufile"], marker = "sys_platform == 'linux'" },
+    { name = "cuda-toolkit", extra = ["nvfatbin", "nvjitlink", "nvrtc", "nvvm"] },
+    { name = "nvidia-cudla", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
+]
+
 [[package]]
 name = "cuda-core"
 version = "1.3.1"
@@ -451,6 +462,12 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/10/84/e77a7583d60a48607f2babf51c0bc0b955cfbdf941bcd419e9a33cfa795f/cuda_core-1.3.1-cp315-cp315t-win_arm64.whl", hash = "sha256:63e9f479ee629af9af3e3895dead969b52c6a2c8c1c2c29cd803f3c8786c12fb", size = 3543295, upload-time = "2026-11-18T21:37:38.368Z" },
 ]
 
+[package.optional-dependencies]
+cu13 = [
+    { name = "cuda-bindings", extra = ["all"] },
+    { name = "cuda-toolkit" },
+]
+
 [[package]]
 name = "cuda-pathfinder"
 version = "1.9.1"
@@ -469,16 +486,28 @@ wheels = [
 
 [package.optional-dependencies]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+]
+cufile = [
+    { name = "nvidia-cufile", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvcc = [
-    { name = "nvidia-cuda-crt", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-cuda-nvcc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-nvvm", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cuda-crt", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-nvcc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvvm", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+]
+nvfatbin = [
+    { name = "nvidia-nvfatbin", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+]
+nvjitlink = [
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+]
+nvvm = [
+    { name = "nvidia-nvvm", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 
 [[package]]
@@ -1060,35 +1089,37 @@ wheels = [
 
 [[package]]
 name = "numba-cuda-mlir"
-version = "0.6.0"
+version = "0.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cuda-bindings" },
     { name = "cuda-core" },
+    { name = "cuda-pathfinder" },
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/39/e9f6aee81bd130988f5e8abe4c555e2f554c2b8cc3b50f279e6f51d6d934/numba_cuda_mlir-0.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8f1978bc4fe67b21862a1a4dc41465cc93f1e46d16588ba335533d4042a3bdaf", size = 67226808, upload-time = "2026-10-19T23:55:18.28Z" },
-    { url = "https://files.pythonhosted.org/packages/54/41/a1fdfae0410a726edebce4f33be2adbf64b5768926bc1d645a5279c68d52/numba_cuda_mlir-0.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cdef5e32bc8911f458ed5af4dd46d7bc8b0fea78bbd713e9d9c8b3c64fef6bce", size = 71160543, upload-time = "2026-10-19T23:55:23.618Z" },
-    { url = "https://files.pythonhosted.org/packages/d1/f8/614ccdc22897d2e8807b3bc71083c782d86bd86123931f078373f8fd6c68/numba_cuda_mlir-0.6.0-cp314-cp314-win_amd64.whl", hash = "sha256:bc823783cea35a0298e4169db84e1a8a003022a82ca88324b86523c9d31d4c3d", size = 48355166, upload-time = "2026-10-19T23:55:28.126Z" },
-    { url = "https://files.pythonhosted.org/packages/07/bd/7da7baeb2b3157d60a23f582bc83a6aabf76851ff86351a313e01e648f1f/numba_cuda_mlir-0.6.0-cp314-cp314-win_arm64.whl", hash = "sha256:f263ac30d29860ae3414efdebbe866e3edfa9a79ead54abec7e3ecf402925989", size = 34069475, upload-time = "2026-10-19T23:55:32.371Z" },
-    { url = "https://files.pythonhosted.org/packages/61/89/18768033daea893bc2ff2b8867881e6b28737155b54d198b13a839231235/numba_cuda_mlir-0.6.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f4501006c823ffea850e28d38e7550a760a620ef6b7a30e9303cb37a3dab86dc", size = 67246722, upload-time = "2026-10-19T23:55:37.222Z" },
-    { url = "https://files.pythonhosted.org/packages/42/43/b35da8cda18322987ec6b3e6fa6ccc6760e6e94d98b4cbca8b7a5720004d/numba_cuda_mlir-0.6.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:63e96331ed945be900c9d199d6c4170bb3910c440bf06dbb67dcd4d5cae37468", size = 71165647, upload-time = "2026-10-19T23:55:42.711Z" },
-    { url = "https://files.pythonhosted.org/packages/0a/63/b0c55ca7b55936c9d899bae3112a6bc81418017472ea60a06bf73a312cea/numba_cuda_mlir-0.6.0-cp314-cp314t-win_amd64.whl", hash = "sha256:68796a41c0f926cf1509bfd2b54d190ec1d1050fc66021c1ef316f97e0acfdd1", size = 48493619, upload-time = "2026-10-19T23:55:47.591Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/6b/2eef5eb3e99befe0ca0bb41c59e6a9ee36cbe66e16cac5983c3287393dee/numba_cuda_mlir-0.6.0-cp314-cp314t-win_arm64.whl", hash = "sha256:b258c6185dbfe31d27c9aa236de05e7adfa0cae248c54fda0e7f34ba4d36fd53", size = 34163692, upload-time = "2026-10-19T23:55:51.39Z" },
-    { url = "https://files.pythonhosted.org/packages/9c/bb/36b8e5011730c0dea6bb133333d00a6d21e8c91af8eb39ee4888d8c12f34/numba_cuda_mlir-0.6.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:eb975cc1e2e8208fb998954dfd25be7f17996699e6441ca815a94c9669076ea9", size = 67220017, upload-time = "2026-10-19T23:55:56.619Z" },
-    { url = "https://files.pythonhosted.org/packages/63/40/cd6e82981e027d56708fbcbf1efb640d261044eee0afbdac877e1d35d805/numba_cuda_mlir-0.6.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1542d0fbbd72a367f9ac2a5655c81724f106de28990cf5fd1b9df58ad150652", size = 71152315, upload-time = "2026-10-19T23:56:01.536Z" },
-    { url = "https://files.pythonhosted.org/packages/49/64/bc1ccafabdd1c3162ed43824b690b0f30d9d1e5b8024769b611cd54cec4a/numba_cuda_mlir-0.6.0-cp315-cp315-win_amd64.whl", hash = "sha256:150ad008b143aedc29d38395f84b1965d222675dfc029dbcd0fb26210afe1f67", size = 48355215, upload-time = "2026-10-19T23:56:06.134Z" },
-    { url = "https://files.pythonhosted.org/packages/ff/ff/723ee582217a10ef12fb547b38b01019c19cf8e7c3894579143207838a8f/numba_cuda_mlir-0.6.0-cp315-cp315-win_arm64.whl", hash = "sha256:41d09f2629daa7495938499dc491a1b172e41575b1b9370cdf547a80f612c38e", size = 34069615, upload-time = "2026-10-19T23:56:10.112Z" },
-    { url = "https://files.pythonhosted.org/packages/28/7a/f92b117dc72c1fc3a88f2d224a8a17ddc881be733d6a337078f73711c4bc/numba_cuda_mlir-0.6.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:523bf3adfd6727c70c75d1c7240e368e9ecee2e47cfe9979d782730a26fa0ece", size = 67235028, upload-time = "2026-10-19T23:56:15.932Z" },
-    { url = "https://files.pythonhosted.org/packages/9b/2b/0966611350a2ba3479787a3be499dcf0659817eb2f3bd9f29a22e7840954/numba_cuda_mlir-0.6.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:86089e1f0fea060fafdfbbf47b5e986fd398a3b9fa71ad18db5974cfb602027a", size = 71156539, upload-time = "2026-10-19T23:56:21.65Z" },
-    { url = "https://files.pythonhosted.org/packages/ef/6b/866bfdd1e66b06cf233bceb5436505ec87671306e916f40774b0832521ee/numba_cuda_mlir-0.6.0-cp315-cp315t-win_amd64.whl", hash = "sha256:dc93c2fe270743889a07aad157ae94b22a340ea324653c0cd25501208482476d", size = 48492994, upload-time = "2026-10-19T23:56:26.584Z" },
-    { url = "https://files.pythonhosted.org/packages/01/04/84b16c0c3534112f536685beddb82858da1a981916f4dad19e075e85c663/numba_cuda_mlir-0.6.0-cp315-cp315t-win_arm64.whl", hash = "sha256:9f1bab1b533dedf0a29e9cabe19b4b3d1cb011161ea62bebc0cd8d38a41e9216", size = 34163866, upload-time = "2026-10-19T23:56:30.79Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/50/8a3f4f6a1d0893ff7f4115ddc916ae5c52274cbef9f2cc1c7b1ec60fca63/numba_cuda_mlir-0.6.1-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ed4b7756934dce6b330032044d1fa04eca7fdf81876e5669c2d14be6561af3fd", size = 60542954, upload-time = "2026-11-24T22:23:23.172Z" },
+    { url = "https://files.pythonhosted.org/packages/29/bd/071189bc9bc791d9a448f8bb961475b778d2a70898ea2290ef01f98bfdc1/numba_cuda_mlir-0.6.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a5b73549efcba5a8348a6ed86d59f917f2ddc23db5d8694935641f5226398a24", size = 64695851, upload-time = "2026-11-24T22:23:28.79Z" },
+    { url = "https://files.pythonhosted.org/packages/94/34/509e5f1fcc75357a67c6eca2e389f17b999b223eddddd30782858c407338/numba_cuda_mlir-0.6.1-cp314-cp314-win_amd64.whl", hash = "sha256:04dd507f26337c1a811ee7283e61239c6a48b2275a3592873eaa2577fcd2bd80", size = 37933945, upload-time = "2026-11-24T22:23:33.466Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/9f/2250f3ca601b9ce26d5e32dd60f442acec2cd6c8234f71cc1bc6dad375ce/numba_cuda_mlir-0.6.1-cp314-cp314-win_arm64.whl", hash = "sha256:dfefdd2a78834881d86be391e211493139050f34efe731b2396b820319fe626e", size = 25349083, upload-time = "2026-11-24T22:23:37.344Z" },
+    { url = "https://files.pythonhosted.org/packages/da/11/d312c2877656d165585ceb37b692cd98b343ba90f086c19fe6a7bacfadd8/numba_cuda_mlir-0.6.1-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:18765c06a7a1c58c885d767c823f1466321078e490a06347a4690a84e6a58b36", size = 60554811, upload-time = "2026-11-24T22:23:42.203Z" },
+    { url = "https://files.pythonhosted.org/packages/35/a2/64a409bfa89238a934ec8452555c479d322a1a70b8299eff2f84ec25309e/numba_cuda_mlir-0.6.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1b6341f9fe325488d71a2974bc9666c5570658bb225d17011257e51bb026288", size = 64698491, upload-time = "2026-11-24T22:23:47.11Z" },
+    { url = "https://files.pythonhosted.org/packages/93/d6/deeeb9058a17b04f3edf32a61baec87e0ff0a136566257f128bb311757ee/numba_cuda_mlir-0.6.1-cp314-cp314t-win_amd64.whl", hash = "sha256:eda5c532a5d2fac68bbde15d854cd614a007ea9c9b90621319da59491576865e", size = 38021904, upload-time = "2026-11-24T22:23:51.115Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/7b/fe9a8d9a427f526949fd7fdbc93234e556c474dd7f937b00ef2773fc541f/numba_cuda_mlir-0.6.1-cp314-cp314t-win_arm64.whl", hash = "sha256:30e2c05fc210355ebb87f420f20842186f5f314a75f9bc18b8c28c808d772158", size = 25395092, upload-time = "2026-11-24T22:23:54.714Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/bc/c79832d1dee4656bb4722726eef07fd20d33bb7cb333ea647fe73ff974e4/numba_cuda_mlir-0.6.1-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ec3048da62d24eb1aa4ded50bb9c8b13869e5aeead48e5c332e0626dab3f2f3f", size = 60542971, upload-time = "2026-11-24T22:24:00.04Z" },
+    { url = "https://files.pythonhosted.org/packages/36/00/9aaa301eb7322fb53f1dc581d30eca2e6f5d9c60bea416e9dfea50e79fad/numba_cuda_mlir-0.6.1-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b0986ec770d5f4921e6a2f007a0f5d32ce9b057cb098eddc4f7b8f12c2d52d71", size = 64695853, upload-time = "2026-11-24T22:24:05.5Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/6e/a3292ac843af0540a285040b27a842e939885124ffa3750284282cca4dbe/numba_cuda_mlir-0.6.1-cp315-cp315-win_amd64.whl", hash = "sha256:9a19f266dfdf3446b59de4ed0f06f64d8f61b7b329cd55b0c4fd052751ae2440", size = 37933896, upload-time = "2026-11-24T22:24:10.026Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/b9/2c0fa516249f01f9a2495b7b13ab860c3e7399abb025fe14afe0fbf8fed0/numba_cuda_mlir-0.6.1-cp315-cp315-win_arm64.whl", hash = "sha256:30af659edebd17f1b98454ef9a921633ac142f9da213d85079c976d45542de14", size = 25349056, upload-time = "2026-11-24T22:24:13.577Z" },
+    { url = "https://files.pythonhosted.org/packages/22/4b/ee1b6ffe7eefe610cc0d7a3e5f5a89be9daf1c9d2d8ea3b6dd4f3c02e8ec/numba_cuda_mlir-0.6.1-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6cb2848e59a0ed5face8fceab71cccd7a6e7f7ce3b16a3a1253a1be7173ca2ac", size = 60555488, upload-time = "2026-11-24T22:24:18.826Z" },
+    { url = "https://files.pythonhosted.org/packages/80/a3/3f0482e4c773058e8353bb6a7529efed08880a04b4cdd5cc188b4241aea8/numba_cuda_mlir-0.6.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f70e751b2fee73f8fcb92af6f919bb512cee9ae34871aa6a08c817462ec30650", size = 64699220, upload-time = "2026-11-24T22:24:24.363Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/d4/258095ab67667e590f8978f56d4aacc5bf94855715b513f182a3c5f6ebcc/numba_cuda_mlir-0.6.1-cp315-cp315t-win_amd64.whl", hash = "sha256:0a80d114495ff11feb20d05999cc98a5ba68b86155681442f543e59d4e39b5e2", size = 38021508, upload-time = "2026-11-24T22:24:29.878Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/24/532fd70ea82fdeb05a3faf7fe88ef3fbf7d0f80b79b9c7c6b169eb8513ae/numba_cuda_mlir-0.6.1-cp315-cp315t-win_arm64.whl", hash = "sha256:55db208fb5cd9fa51777551820dd38ca8c9eefcc40ed3bb94bb7acf8d0782bcd", size = 25395020, upload-time = "2026-11-24T22:24:34.494Z" },
 ]
 
 [package.optional-dependencies]
 cu13 = [
     { name = "cuda-bindings" },
+    { name = "cuda-core", extra = ["cu13"] },
     { name = "cuda-toolkit", extra = ["cudart", "nvcc", "nvrtc"] },
     { name = "nvidia-nvjitlink" },
 ]
@@ -1191,6 +1222,34 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0b/7c/14b8f5518f8951e9dca57ea80f44f8ea8bcc8671812e6cc38009f3205e57/nvidia_cuda_runtime-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:df2b79a8852f10d1fef8c848489c49eebb5754051bf870202a862831412b179d", size = 2504024, upload-time = "2026-11-04T23:22:14.265Z" },
     { url = "https://files.pythonhosted.org/packages/35/99/e07dd9565d2e0317c1a62ff39ae9fc0542c048f74bcfc777c8be97710347/nvidia_cuda_runtime-13.5.37-py3-none-win_amd64.whl", hash = "sha256:f225d3fa5ea6bfbb58fc4979ef72375cbe661d9107f0d8a4ff22cc151525e4a9", size = 2780254, upload-time = "2026-11-04T23:34:42.881Z" },
     { url = "https://files.pythonhosted.org/packages/8f/35/dbd62813d7cdc3a958bec65b846e8bb3ff41e7af461802f7c0e2a522d7b2/nvidia_cuda_runtime-13.5.37-py3-none-win_arm64.whl", hash = "sha256:dcbcb895bc2098b4a6784b12b0a1ceafb09359dc95f4f92ea688ac935a106877", size = 2779932, upload-time = "2026-11-04T23:39:39.147Z" },
+]
+
+[[package]]
+name = "nvidia-cudla"
+version = "13.5.25"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/18/89c196f568c3928284ce45186dfe67b4f1d402e1fbd18eefdb1dc442e3b5/nvidia_cudla-13.5.25-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1bf70ed15c0e37773193c9bbb69067b91578282aa896b54e057eba05d3063f52", size = 49586, upload-time = "2026-11-04T23:27:40.205Z" },
+]
+
+[[package]]
+name = "nvidia-cufile"
+version = "1.20.0.107"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/16/5d/3f74dc5946edcde8a7e2a12c800b9a35b28d017d88e3387bdeebec749139/nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cbd04b0f7b7ae24c1e7c3c52514b80cf89e7157db19c9ae6f3c274fc72af83e6", size = 1344158, upload-time = "2026-11-04T23:28:34.4Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/62/4faa8b37960f90d8dc21375dd743a87c502b7d9846feca9883e86f7c15a1/nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:d134f10ce336c411664d79e3538e4797b38a41d3388edad1ec4a1a8c64c8c03a", size = 1539097, upload-time = "2026-11-04T23:28:39.613Z" },
+]
+
+[[package]]
+name = "nvidia-nvfatbin"
+version = "13.5.37"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0e/f6/70329fee636243ef2926315a475da76ed38c20a0d0892889037fe3ef57ca/nvidia_nvfatbin-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:35e17e8abcfc1fb5ffe08746ca6bc4e497e9305beab28b17d722a8f2f50f7581", size = 564036, upload-time = "2026-11-04T23:33:15.163Z" },
+    { url = "https://files.pythonhosted.org/packages/11/96/9df01233b189da27cc59444c44df255ead2720bbd9449435a0766fa98bbb/nvidia_nvfatbin-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f0f5795d078a00be414e623f39e51e5b6f0dd932762b74db595a2fded3bd2ef0", size = 576066, upload-time = "2026-11-04T23:33:10.391Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/11/9e29d05b901ba1372c67492126f3559ee971fa3ccadb2fe7109e2f72ff57/nvidia_nvfatbin-13.5.37-py3-none-win_amd64.whl", hash = "sha256:1a11ec84928c24e8dae01305c7e47fff31146c4efba3fe92605339f6e5273c7c", size = 2327772, upload-time = "2026-11-04T23:38:25.865Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/c9/f82b52ae5f2107e3c21d0d1bd3464b4728fdc70c31e9aececd85d00bab57/nvidia_nvfatbin-13.5.37-py3-none-win_arm64.whl", hash = "sha256:6e3be223a2392f22b8bd789f394151fe4c8223fa52027cf0b86617feabe79069", size = 2346102, upload-time = "2026-11-04T23:43:20.956Z" },
 ]
 
 [[package]]
